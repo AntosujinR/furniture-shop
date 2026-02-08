@@ -1,0 +1,131 @@
+.contact-intro {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+.contact-hero {
+  min-height: clamp(280px, 40vh, 520px);
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1524758631624-e2822e304c36");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+.contact-intro h2 {
+  font-size: 36px;
+  margin-bottom: 18px;
+  color: #222;
+  animation: contactFadeUp 1s ease forwards;
+}
+
+.contact-intro .text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #555;
+  animation: contactFadeUp 1.2s ease forwards;
+}
+
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.info-box {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+}
+
+.info-box:hover {
+  transform: translateY(-10px);
+}
+
+.contact-form {
+  max-width: 450px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+}
+
+.contact-form button {
+  margin-top: 15px;
+  background: #111;
+  color: white;
+  padding: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  height: 14px;
+}
+
+.contact-cta {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 25px;
+  }
+
+  .contact-form {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-box {
+    padding: 25px;
+  }
+}
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .contact-intro h2 {
+    font-size: 30px;
+  }
+
+  .contact-intro .text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-intro h2 {
+    font-size: 26px;
+  }
+}

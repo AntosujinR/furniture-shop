@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About | FurniCraft</title>
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>
+  <div class="logo">FurniCraft</div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class=" about-hero">
+  <h1>About FurniCraft</h1>
+</section>
+
+<section class="section about-intro">
+  <h2>Crafting Furniture With Purpose</h2>
+  <p class="text">
+    FurniCraft was built with a simple idea — furniture should feel as good as it
+    looks. We blend modern design with long-lasting materials to create pieces
+    that elevate everyday living.
+  </p>
+</section>
+
+<section class="section about-values">
+  <div class="values-grid">
+    <div class="value-box">
+      <h3>Design First</h3>
+      <p>
+        Every product is thoughtfully designed to match modern interiors while
+        maintaining timeless appeal.
+      </p>
+    </div>
+
+    <div class="value-box">
+      <h3>Quality Materials</h3>
+      <p>
+        We source premium wood, fabrics, and fittings to ensure durability and
+        comfort.
+      </p>
+    </div>
+
+    <div class="value-box">
+      <h3>Skilled Craftsmanship</h3>
+      <p>
+        Our furniture is built by experienced artisans who pay attention to every
+        detail.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section about-process">
+  <h2>Our Process</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <span>01</span>
+      <h4>Concept</h4>
+      <p>Ideas are shaped through research, trends, and customer needs.</p>
+    </div>
+
+    <div class="process-step">
+      <span>02</span>
+      <h4>Design</h4>
+      <p>Designs are refined to balance aesthetics and functionality.</p>
+    </div>
+
+    <div class="process-step">
+      <span>03</span>
+      <h4>Build</h4>
+      <p>Crafted using premium materials and strict quality checks.</p>
+    </div>
+
+    <div class="process-step">
+      <span>04</span>
+      <h4>Deliver</h4>
+      <p>Carefully delivered to ensure a flawless customer experience.</p>
+    </div>
+  </div>
+</section>
+<section class="section about-stats dark">
+  <div class="stats-grid">
+    <div class="stat-box">
+      <h3 class="counter" data-target="10">0</h3>
+      <p>Years Experience</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 class="counter" data-target="5000">0</h3>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 class="counter" data-target="300">0</h3>
+      <p>Furniture Designs</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 class="counter" data-target="100">0</h3>
+      <p>Quality Checked</p>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2026 FurniCraft</p>
+</footer>
+
+</body>
+</html>
+
+
+<script>
+    const counters = document.querySelectorAll(".counter")
+
+const startCounter = (counter) => {
+  const target = +counter.getAttribute("data-target")
+  const speed = 200
+  let count = 0
+
+  const update = () => {
+    const increment = target / speed
+
+    if (count < target) {
+      count += increment
+      counter.innerText = Math.ceil(count)
+      requestAnimationFrame(update)
+    } else {
+      counter.innerText = target
+      format(counter)
+    }
+  }
+
+  update()
+}
+
+const format = (counter) => {
+  const target = +counter.getAttribute("data-target")
+
+  if (target === 10) counter.innerText = "10+"
+  if (target === 5000) counter.innerText = "5K+"
+  if (target === 300) counter.innerText = "300+"
+  if (target === 100) counter.innerText = "100%"
+}
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        startCounter(entry.target)
+        observer.unobserve(entry.target)
+      }
+    })
+  },
+  { threshold: 0.6 }
+)
+
+counters.forEach(counter => observer.observe(counter))
+
+</script>
